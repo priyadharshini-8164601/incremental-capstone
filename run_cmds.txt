@@ -1,0 +1,15 @@
+# 1. Run all 40 offline unit tests (no SQL Server needed)
+pytest -m "not integration" -v
+
+# 2. Run all 41 tests including live SQL Server integration (cleans up test rows)
+$env:RUN_DB_INTEGRATION="1"
+pytest -v
+
+# 3. Run the Sprint 2 OOP domain demo (no DB required)
+python -m main.domain_demo
+
+# 4. Launch the full menu-driven console application
+python -m main.main_module
+
+# sql cmd for terminal
+sqlcmd -S ".\SQLEXPRESS" -d FoodExpressDB -E -C
